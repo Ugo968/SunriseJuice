@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUNRISE JUICE CO. — Fresh Pressed, Naturally</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,500&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange: #FF6B35;
+            --orange-light: #FF8C52;
+            --orange-pale: #FFF2E8;
+            --gold: #F0A830;
+            --gold-light: #FDCB6E;
+            --green: #00A86B;
+            --green-light: #00C97D;
+            --dark: #1A1A2E;
+            --dark-soft: #2D3436;
+            --cream: #FFF8F0;
+            --white: #FFFFFF;
+            --gray-light: #F5F5F5;
+            --gray: #E0E0E0;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.10);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.14);
+            --shadow-xl: 0 30px 70px rgba(0, 0, 0, 0.18);
+            --radius-sm: 12px;
+            --radius: 18px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --transition: 0.35s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--dark-soft);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ──────────────── FLOATING ORBS ──────────────── */
+        .floating-orbs {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.22;
+            animation: floatOrb 12s ease-in-out infinite;
+        }
+        .orb-1 {
+            width: 350px;
+            height: 350px;
+            background: #FF8C52;
+            top: -8%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+        .orb-2 {
+            width: 280px;
+            height: 280px;
+            background: #FDCB6E;
+            top: 55%;
+            right: -12%;
+            animation-delay: -4s;
+            animation-duration: 14s;
+        }
+        .orb-3 {
+            width: 220px;
+            height: 220px;
+            background: #00C97D;
+            bottom: -6%;
+            left: 20%;
+            animation-delay: -8s;
+            animation-duration: 16s;
+        }
+        @keyframes floatOrb {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(40px, -50px) scale(1.1);
+            }
+            50% {
+                transform: translate(-20px, -20px) scale(0.9);
+            }
+            75% {
+                transform: translate(-40px, 30px) scale(1.05);
+            }
+        }
+
+        /* ──────────────── NAVIGATION ──────────────── */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+        }
+        .nav.scrolled {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+            padding: 10px 0;
+        }
+        .nav-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            z-index: 1001;
+        }
+        .nav-logo .logo-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--orange), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.35);
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 36px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-soft);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: var(--transition);
+            letter-spacing: 0.2px;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2.5px;
+            background: var(--orange);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-cart-btn {
+            background: var(--dark);
+            color: #fff !important;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+        .nav-cart-btn:hover {
+            background: var(--orange);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #fff;
+            color: var(--orange);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        .cart-badge.bump {
+            animation: bumpBadge 0.4s ease;
+        }
+        @keyframes bumpBadge {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            40% {
+                transform: scale(1.45);
+            }
+            70% {
+                transform: scale(0.85);
+            }
+        }
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--dark);
+            z-index: 1001;
+            padding: 8px;
+        }
+
+        /* ──────────────── HERO ──────────────── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 120px 30px 80px;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .hero-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--orange);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        .hero-badge .badge-leaf {
+            color: var(--green);
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--dark);
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease 0.15s forwards;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        .hero h1 .accent {
+            color: var(--orange);
+            position: relative;
+        }
+        .hero h1 .accent::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 107, 53, 0.2);
+            border-radius: 8px;
+            z-index: -1;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            color: #5a5a6e;
+            margin-bottom: 32px;
+            max-width: 460px;
+            animation: fadeInUp 0.8s ease 0.3s forwards;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.45s forwards;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        .btn {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            letter-spacing: 0.3px;
+        }
+        .btn-primary {
+            background: var(--orange);
+            color: #fff;
+            box-shadow: 0 8px 28px rgba(255, 107, 53, 0.4);
+        }
+        .btn-primary:hover {
+            background: #e85d2a;
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(255, 107, 53, 0.5);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--dark);
+            color: var(--dark);
+        }
+        .btn-outline:hover {
+            background: var(--dark);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease 0.5s forwards;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        .hero-img-wrapper {
+            position: relative;
+            width: 420px;
+            height: 420px;
+        }
+        .hero-main-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            z-index: 2;
+            border: 6px solid #fff;
+            transition: var(--transition-smooth);
+        }
+        .hero-main-img:hover {
+            transform: scale(1.03);
+        }
+        .hero-ring {
+            position: absolute;
+            top: -30px;
+            left: -30px;
+            width: calc(100% + 60px);
+            height: calc(100% + 60px);
+            border-radius: 50%;
+            border: 3px dashed rgba(255, 107, 53, 0.35);
+            animation: spinSlow 25s linear infinite;
+            z-index: 1;
+        }
+        .hero-ring-2 {
+            position: absolute;
+            top: -55px;
+            left: -55px;
+            width: calc(100% + 110px);
+            height: calc(100% + 110px);
+            border-radius: 50%;
+            border: 2px dotted rgba(240, 168, 48, 0.3);
+            animation: spinSlow 30s linear infinite reverse;
+            z-index: 1;
+        }
+        @keyframes spinSlow {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .hero-float-card {
+            position: absolute;
+            background: #fff;
+            padding: 14px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            animation: floatCard 5s ease-in-out infinite;
+        }
+        .hero-float-card.card-1 {
+            top: 5%;
+            right: -30px;
+            animation-delay: 0s;
+        }
+        .hero-float-card.card-2 {
+            bottom: 10%;
+            left: -40px;
+            animation-delay: -2.5s;
+        }
+        .hero-float-card .mini-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        .mini-icon.orange-bg {
+            background: var(--orange-pale);
+            color: var(--orange);
+        }
+        .mini-icon.green-bg {
+            background: #e6f7f1;
+            color: var(--green);
+        }
+        @keyframes floatCard {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-16px);
+            }
+        }
+
+        /* ──────────────── SECTION COMMON ──────────────── */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 90px 30px;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header .tag {
+            display: inline-block;
+            background: var(--orange-pale);
+            color: var(--orange);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+        }
+        .section-header p {
+            color: #6b6b7e;
+            max-width: 550px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        /* ──────────────── PRODUCTS ──────────────── */
+        #products {
+            background: var(--white);
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+            padding-top: 100px;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+            position: relative;
+            border: 1px solid transparent;
+            cursor: pointer;
+            group: true;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: #ffe8d9;
+        }
+        .product-img-wrap {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            background: #fdf6f0;
+        }
+        .product-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.55s ease;
+        }
+        .product-card:hover .product-img-wrap img {
+            transform: scale(1.1);
+        }
+        .product-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--orange);
+            color: #fff;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            z-index: 3;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 12px rgba(255, 107, 53, 0.3);
+        }
+        .product-badge.green {
+            background: var(--green);
+            box-shadow: 0 3px 12px rgba(0, 168, 107, 0.3);
+        }
+        .product-quick-add {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: var(--orange);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        .product-card:hover .product-quick-add {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .product-quick-add:hover {
+            background: var(--orange);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.45);
+        }
+        .product-info {
+            padding: 18px 20px 22px;
+        }
+        .product-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+        .product-info .product-desc {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 10px;
+        }
+        .product-info .product-price {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--orange);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .product-info .product-price .old-price {
+            font-weight: 400;
+            font-size: 0.85rem;
+            color: #bbb;
+            text-decoration: line-through;
+        }
+
+        /* ──────────────── BENEFITS ──────────────── */
+        #benefits {
+            background: var(--cream);
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 28px;
+        }
+        .benefit-card {
+            background: #fff;
+            padding: 36px 28px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+            border: 1px solid transparent;
+        }
+        .benefit-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: #ffe8d9;
+        }
+        .benefit-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            transition: var(--transition);
+        }
+        .benefit-icon.orange-glow {
+            background: var(--orange-pale);
+            color: var(--orange);
+        }
+        .benefit-icon.green-glow {
+            background: #e6f7f1;
+            color: var(--green);
+        }
+        .benefit-icon.gold-glow {
+            background: #fff8e6;
+            color: var(--gold);
+        }
+        .benefit-card:hover .benefit-icon {
+            transform: scale(1.1) rotate(-8deg);
+        }
+        .benefit-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        .benefit-card p {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        /* ──────────────── ABOUT ──────────────── */
+        #about {
+            background: var(--white);
+            border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-img-wrap {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        .about-img-wrap img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        .about-img-wrap:hover img {
+            transform: scale(1.05);
+        }
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 16px;
+        }
+        .about-content .highlight {
+            color: var(--orange);
+        }
+        .about-content p {
+            color: #5a5a6e;
+            margin-bottom: 18px;
+            font-size: 1rem;
+        }
+        .about-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+        .about-stat {
+            text-align: center;
+        }
+        .about-stat .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--orange);
+            display: block;
+        }
+        .about-stat .stat-label {
+            font-size: 0.85rem;
+            color: #888;
+            font-weight: 500;
+        }
+
+        /* ──────────────── TESTIMONIALS ──────────────── */
+        #testimonials {
+            background: var(--dark);
+            color: #fff;
+            border-radius: var(--radius-xl);
+            margin: 0 30px;
+            padding: 80px 30px;
+        }
+        #testimonials .section-header h2 {
+            color: #fff;
+        }
+        #testimonials .section-header p {
+            color: #c0c0d0;
+        }
+        #testimonials .section-header .tag {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--gold-light);
+        }
+        .testimonials-track {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 10px;
+            scrollbar-width: none;
+        }
+        .testimonials-track::-webkit-scrollbar {
+            display: none;
+        }
+        .testimonial-card {
+            min-width: 330px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-lg);
+            padding: 30px 26px;
+            scroll-snap-align: start;
+            flex-shrink: 0;
+            transition: var(--transition-smooth);
+        }
+        .testimonial-card:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+        .testimonial-stars {
+            color: var(--gold-light);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            color: #d0d0de;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .testimonial-author .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+        }
+        .testimonial-author strong {
+            display: block;
+            font-size: 0.9rem;
+        }
+        .testimonial-author span {
+            font-size: 0.78rem;
+            color: #aaa;
+        }
+
+        /* ──────────────── NEWSLETTER ──────────────── */
+        #newsletter {
+            background: linear-gradient(135deg, #fff8f0 0%, #fff3e8 40%, #ffe8d5 100%);
+            border-radius: var(--radius-xl);
+            margin: 60px 30px;
+            padding: 70px 40px;
+            text-align: center;
+        }
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 480px;
+            margin: 24px auto 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .newsletter-form input {
+            flex: 1;
+            min-width: 220px;
+            padding: 14px 20px;
+            border-radius: 50px;
+            border: 2px solid #e8d5c5;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+            background: #fff;
+        }
+        .newsletter-form input:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.08);
+        }
+        .newsletter-form .btn {
+            white-space: nowrap;
+        }
+
+        /* ──────────────── FOOTER ──────────────── */
+        footer {
+            background: var(--dark);
+            color: #c0c0d0;
+            padding: 60px 30px 30px;
+            z-index: 1;
+            position: relative;
+        }
+        .footer-grid {
+            max-width: 1250px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 36px;
+            margin-bottom: 40px;
+        }
+        .footer-col h4 {
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+        .footer-col ul li a {
+            color: #999;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        .footer-col ul li a:hover {
+            color: var(--orange-light);
+        }
+        .footer-social {
+            display: flex;
+            gap: 14px;
+            font-size: 1.3rem;
+        }
+        .footer-social a {
+            color: #999;
+            transition: var(--transition);
+        }
+        .footer-social a:hover {
+            color: var(--orange-light);
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            max-width: 1250px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        /* ──────────────── CART SIDEBAR ──────────────── */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .cart-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -440px;
+            width: 420px;
+            max-width: 90vw;
+            height: 100%;
+            background: #fff;
+            z-index: 2001;
+            box-shadow: var(--shadow-xl);
+            transition: right 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+        }
+        .cart-sidebar.open {
+            right: 0;
+        }
+        .cart-header {
+            padding: 22px 24px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .cart-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .cart-close {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: #888;
+            transition: var(--transition);
+            padding: 6px;
+            border-radius: 50%;
+        }
+        .cart-close:hover {
+            color: #333;
+            background: #f5f5f5;
+        }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .cart-empty {
+            text-align: center;
+            padding: 50px 20px;
+            color: #aaa;
+        }
+        .cart-empty .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+        .cart-item {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            background: #fafafa;
+            padding: 14px;
+            border-radius: var(--radius);
+            transition: var(--transition-smooth);
+        }
+        .cart-item:hover {
+            background: #f5f5f5;
+        }
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .cart-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .cart-item-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cart-item-info .cart-item-price {
+            font-weight: 700;
+            color: var(--orange);
+            font-size: 0.95rem;
+        }
+        .cart-qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cart-qty button {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cart-qty button:hover {
+            background: var(--orange);
+            color: #fff;
+            border-color: var(--orange);
+        }
+        .cart-qty span {
+            font-weight: 600;
+            min-width: 22px;
+            text-align: center;
+        }
+        .cart-remove {
+            background: none;
+            border: none;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            padding: 6px;
+        }
+        .cart-remove:hover {
+            color: #e74c3c;
+        }
+        .cart-footer {
+            border-top: 1px solid #eee;
+            padding: 20px 24px;
+        }
+        .cart-subtotal {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 14px;
+        }
+        .cart-footer .btn {
+            width: 100%;
+            justify-content: center;
+            padding: 16px;
+            font-size: 1rem;
+        }
+
+        /* ──────────────── TOAST ──────────────── */
+        .toast-container {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .toast {
+            background: var(--dark);
+            color: #fff;
+            padding: 14px 22px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-lg);
+            animation: slideInToast 0.4s ease, fadeOutToast 0.4s ease 2.2s forwards;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        @keyframes slideInToast {
+            from {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        @keyframes fadeOutToast {
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        /* ──────────────── RESPONSIVE ──────────────── */
+        @media (max-width: 1024px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .hero p {
+                margin: 0 auto 32px;
+            }
+            .hero-btns {
+                justify-content: center;
+            }
+            .hero-visual {
+                order: -1;
+            }
+            .hero-img-wrapper {
+                width: 280px;
+                height: 280px;
+            }
+            .hero-float-card.card-1 {
+                right: 0;
+                top: -10px;
+            }
+            .hero-float-card.card-2 {
+                left: 0;
+                bottom: -10px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-img-wrap img {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                max-width: 320px;
+                height: 100vh;
+                background: #fff;
+                flex-direction: column;
+                padding: 90px 30px 30px;
+                gap: 24px;
+                box-shadow: var(--shadow-xl);
+                transition: right 0.4s ease;
+                z-index: 1000;
+            }
+            .nav-links.open {
+                right: 0;
+            }
+            .hamburger {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .hero {
+                padding: 100px 20px 60px;
+            }
+            section {
+                padding: 50px 20px;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            #testimonials {
+                margin: 0 10px;
+                padding: 50px 20px;
+                border-radius: var(--radius-lg);
+            }
+            #newsletter {
+                margin: 40px 10px;
+                padding: 40px 20px;
+            }
+            .cart-sidebar {
+                width: 100%;
+                max-width: 100%;
+                right: -100%;
+                border-radius: 0;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero-img-wrapper {
+                width: 200px;
+                height: 200px;
+            }
+            .hero-ring,
+            .hero-ring-2 {
+                display: none;
+            }
+            .hero-float-card {
+                font-size: 0.7rem;
+                padding: 10px 14px;
+            }
+            .hero-float-card.card-1 {
+                right: -10px;
+            }
+            .hero-float-card.card-2 {
+                left: -10px;
+            }
+            .btn {
+                padding: 12px 22px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ──────────────── FLOATING ORBS ──────────────── -->
+    <div class="floating-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- ──────────────── NAVIGATION ──────────────── -->
+    <nav class="nav" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <span class="logo-dot"><i class="fa-solid fa-droplet"></i></span>
+                SUNRISE<span style="color:#FF6B35;">JUICE</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" onclick="closeMobileMenu()">Home</a></li>
+                <li><a href="#products" onclick="closeMobileMenu()">Shop</a></li>
+                <li><a href="#benefits" onclick="closeMobileMenu()">Benefits</a></li>
+                <li><a href="#about" onclick="closeMobileMenu()">Our Story</a></li>
+                <li><a href="#testimonials" onclick="closeMobileMenu()">Reviews</a></li>
+                <li>
+                    <button class="nav-cart-btn" onclick="toggleCart()" aria-label="Open cart">
+                        <i class="fa-solid fa-basket-shopping"></i> Cart
+                        <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+                    </button>
+                </li>
+            </ul>
+            <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ──────────────── HERO ──────────────── -->
+    <section class="hero" id="hero">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-leaf badge-leaf"></i> 100% Cold-Pressed
+                </div>
+                <h1>Nature's <span class="accent">Sunrise</span> in Every Sip</h1>
+                <p>Handcrafted cold-pressed juices bursting with real fruit flavor. No added sugar, no concentrates — just pure liquid sunshine delivered to your door.</p>
+                <div class="hero-btns">
+                    <a href="#products" class="btn btn-primary">
+                        <i class="fa-solid fa-shop"></i> Shop Now
+                    </a>
+                    <a href="#about" class="btn btn-outline">
+                        <i class="fa-solid fa-circle-play"></i> Our Story
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-img-wrapper">
+                    <div class="hero-ring"></div>
+                    <div class="hero-ring-2"></div>
+                    <img
+                    src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=600&h=600&fit=crop&crop=center"
+                    alt="Fresh orange juice in a glass"
+                    class="hero-main-img"
+                    loading="eager"
+                    >
+                    <div class="hero-float-card card-1">
+                        <span class="mini-icon orange-bg"><i class="fa-solid fa-star"></i></span>
+                        4.9 ★ — 2k+ Reviews
+                    </div>
+                    <div class="hero-float-card card-2">
+                        <span class="mini-icon green-bg"><i class="fa-solid fa-truck-fast"></i></span>
+                        Free Delivery
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ──────────────── PRODUCTS ──────────────── -->
+    <section id="products">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag">Our Collection</span>
+                <h2>Fresh-Pressed Favorites</h2>
+                <p>Every bottle is packed with real fruit, cold-pressed within hours of harvest to lock in peak flavor and nutrition.</p>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ──────────────── BENEFITS ──────────────── -->
+    <section id="benefits">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag">Why Choose Us</span>
+                <h2>Sip Better, Feel Better</h2>
+                <p>We believe what you drink should be as vibrant and real as you are.</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon orange-glow"><i class="fa-solid fa-wheat-awn"></i></div>
+                    <h3>100% Organic</h3>
+                    <p>Partnered with certified organic farms. No pesticides, ever.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon green-glow"><i class="fa-solid fa-temperature-low"></i></div>
+                    <h3>Cold-Pressed</h3>
+                    <p>Hydraulic press extraction preserves enzymes and vital nutrients.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon gold-glow"><i class="fa-solid fa-cubes"></i></div>
+                    <h3>No Additives</h3>
+                    <p>Zero added sugar, zero concentrates, zero artificial anything.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon orange-glow"><i class="fa-solid fa-recycle"></i></div>
+                    <h3>Eco Packaging</h3>
+                    <p>100% recycled glass bottles. Return them for credit on your next order.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ──────────────── ABOUT ──────────────── -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img-wrap">
+                    <img
+                    src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=700&h=500&fit=crop"
+                    alt="Fresh juice bottles on a table"
+                    loading="lazy"
+                    >
+                </div>
+                <div class="about-content">
+                    <h2>From <span class="highlight">Farm</span> to Bottle in 48 Hours</h2>
+                    <p>We started SUNRISE JUICE CO. in a tiny kitchen with a single cold-press machine and a belief: that real fruit juice shouldn't need a chemistry degree to understand.</p>
+                    <p>Today, we work directly with 40+ family-owned orchards across California and Florida, picking fruit at peak ripeness and pressing it within 48 hours. The result? Juice that tastes like the fruit itself — because that's all it is.</p>
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <span class="stat-num" data-count="40">0</span>
+                            <span class="stat-label">Farm Partners</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="stat-num" data-count="12">0</span>
+                            <span class="stat-label">Flavors</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="stat-num" data-count="15000">0</span>
+                            <span class="stat-label">Happy Customers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ──────────────── TESTIMONIALS ──────────────── -->
+    <section id="testimonials">
+        <div class="section-header">
+            <span class="tag">Testimonials</span>
+            <h2>What Our Customers Say</h2>
+            <p>Real reviews from real juice lovers.</p>
+        </div>
+        <div class="testimonials-track" id="testimonialsTrack">
+            <!-- Injected by JS -->
+        </div>
+    </section>
+
+    <!-- ──────────────── NEWSLETTER ──────────────── -->
+    <section id="newsletter">
+        <div class="section-header">
+            <span class="tag">Stay Fresh</span>
+            <h2>Get 15% Off Your First Order</h2>
+            <p>Join our sunrise squad for exclusive drops, seasonal flavors, and wellness tips.</p>
+        </div>
+        <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+            <input type="email" placeholder="Enter your email address" required>
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-paper-plane"></i> Subscribe
+            </button>
+        </form>
+    </section>
+
+    <!-- ──────────────── FOOTER ──────────────── -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>SUNRISE JUICE CO.</h4>
+                <p style="font-size:0.9rem;">Pure fruit. Pure joy. Delivered fresh to your doorstep.</p>
+                <div class="footer-social" style="margin-top:12px;">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">All Juices</a></li>
+                    <li><a href="#">Cleanse Packs</a></li>
+                    <li><a href="#">Gift Boxes</a></li>
+                    <li><a href="#">Subscription</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 SUNRISE JUICE CO. All rights reserved. Made with <i class="fa-solid fa-heart" style="color:#FF6B35;"></i> in California.
+        </div>
+    </footer>
+
+    <!-- ──────────────── CART OVERLAY ──────────────── -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-basket-shopping" style="color:#FF6B35;"></i> Your Cart</h3>
+            <button class="cart-close" onclick="toggleCart()" aria-label="Close cart">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <div class="empty-icon"><i class="fa-solid fa-bottle-droplet"></i></div>
+                <p>Your cart is empty.<br>Add some liquid sunshine!</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">$0.00</span>
+            </div>
+            <button class="btn btn-primary" onclick="handleCheckout()">
+                <i class="fa-solid fa-lock"></i> Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- ──────────────── TOAST CONTAINER ──────────────── -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ──────────────── PRODUCT DATA ────────────────
+        const products = [{
+            id: 1,
+            name: 'Sunny Orange',
+            desc: 'Valencia oranges, a touch of turmeric',
+            price: 8.99,
+            oldPrice: null,
+            image: 'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=500&h=500&fit=crop',
+            badge: 'Bestseller',
+            badgeClass: ''
+        }, {
+            id: 2,
+            name: 'Tropical Mango',
+            desc: 'Alphonso mango, passionfruit, lime',
+            price: 9.49,
+            oldPrice: 11.99,
+            image: 'https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=500&h=500&fit=crop',
+            badge: 'Sale',
+            badgeClass: ''
+        }, {
+            id: 3,
+            name: 'Berry Bliss',
+            desc: 'Strawberry, raspberry, hibiscus',
+            price: 10.49,
+            oldPrice: null,
+            image: 'https://images.unsplash.com/photo-1577805947691-2b68fbd4cbb1?w=500&h=500&fit=crop',
+            badge: 'New',
+            badgeClass: 'green'
+        }, {
+            id: 4,
+            name: 'Green Detox',
+            desc: 'Kale, cucumber, apple, ginger, lemon',
+            price: 9.99,
+            oldPrice: null,
+            image: 'https://images.unsplash.com/photo-1638173160635-73a8bb5eac20?w=500&h=500&fit=crop',
+            badge: 'Popular',
+            badgeClass: 'green'
+        }, {
+            id: 5,
+            name: 'Watermelon Cooler',
+            desc: 'Watermelon, mint, lime zest',
+            price: 7.99,
+            oldPrice: 9.99,
+            image: 'https://images.unsplash.com/photo-1523371054106-bbf80586c38c?w=500&h=500&fit=crop',
+            badge: 'Seasonal',
+            badgeClass: ''
+        }, {
+            id: 6,
+            name: 'Golden Pineapple',
+            desc: 'Pineapple, coconut water, turmeric',
+            price: 8.79,
+            oldPrice: null,
+            image: 'https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38?w=500&h=500&fit=crop',
+            badge: 'Staff Pick',
+            badgeClass: ''
+        }];
+
+        const testimonialsData = [{
+            stars: 5,
+            text: 'I have never tasted juice this fresh. The Sunny Orange is like drinking actual sunshine. My mornings are completely transformed!',
+            name: 'Sarah Mitchell',
+            role: 'Verified Buyer',
+            initials: 'SM'
+        }, {
+            stars: 5,
+            text: 'The Green Detox actually tastes GOOD. I look forward to it every morning. My skin has never been clearer.',
+            name: 'James Rodriguez',
+            role: 'Subscription Member',
+            initials: 'JR'
+        }, {
+            stars: 5,
+            text: 'Ordered the variety pack for a brunch party — every single bottle was finished. The Berry Bliss was the star of the show.',
+            name: 'Emily Chen',
+            role: 'Verified Buyer',
+            initials: 'EC'
+        }, {
+            stars: 4,
+            text: 'Great quality and love the eco-friendly packaging. Only wish the Watermelon Cooler came in a larger size!',
+            name: 'Marcus Lee',
+            role: 'Verified Buyer',
+            initials: 'ML'
+        }, {
+            stars: 5,
+            text: 'The subscription is a game-changer. Fresh juice at my door every Monday. Customer service is amazing too.',
+            name: 'Olivia Thompson',
+            role: 'Subscription Member',
+            initials: 'OT'
+        }];
+
+        // ──────────────── CART STATE ────────────────
+        let cart = [];
+
+        function loadCart() {
+            const saved = localStorage.getItem('sunriseJuiceCart');
+            if (saved) {
+                try { cart = JSON.parse(saved); } catch (e) { cart = []; }
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem('sunriseJuiceCart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    qty: 1
+                });
+            }
+            saveCart();
+            showToast(`<i class="fa-solid fa-circle-check"></i> ${product.name} added to cart!`);
+            bumpBadge();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+        }
+
+        function updateQty(productId, delta) {
+            const item = cart.find(item => item.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                removeFromCart(productId);
+                return;
+            }
+            saveCart();
+        }
+
+        function cartTotal() {
+            return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        }
+
+        function cartCount() {
+            return cart.reduce((sum, item) => sum + item.qty, 0);
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cartBadge');
+            const count = cartCount();
+            if (count > 0) {
+                badge.style.display = 'flex';
+                badge.textContent = count;
+            } else {
+                badge.style.display = 'none';
+            }
+            document.getElementById('cartSubtotal').textContent = '$' + cartTotal().toFixed(2);
+            renderCartItems();
+        }
+
+        function bumpBadge() {
+            const badge = document.getElementById('cartBadge');
+            badge.classList.remove('bump');
+            void badge.offsetWidth;
+            badge.classList.add('bump');
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="cart-empty">
+                        <div class="empty-icon"><i class="fa-solid fa-bottle-droplet"></i></div>
+                        <p>Your cart is empty.<br>Add some liquid sunshine!</p>
+                    </div>`;
+                return;
+            }
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-img" loading="lazy">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <span class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</span>
+                    </div>
+                    <div class="cart-qty">
+                        <button onclick="updateQty(${item.id}, -1)" aria-label="Decrease"><i class="fa-solid fa-minus"></i></button>
+                        <span>${item.qty}</span>
+                        <button onclick="updateQty(${item.id}, 1)" aria-label="Increase"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <button class="cart-remove" onclick="removeFromCart(${item.id})" aria-label="Remove item">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('cartOverlay');
+            const isOpen = sidebar.classList.contains('open');
+            if (isOpen) {
+                sidebar.classList.remove('open');
+                overlay.classList.remove('open');
+                document.body.style.overflow = '';
+            } else {
+                sidebar.classList.add('open');
+                overlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                closeMobileMenu();
+            }
+        }
+
+        function handleCheckout() {
+            if (cart.length === 0) {
+                showToast('<i class="fa-solid fa-circle-info"></i> Your cart is empty!');
+                return;
+            }
+            showToast('<i class="fa-solid fa-party-horn"></i> Order placed successfully! (Demo)');
+            cart = [];
+            saveCart();
+            toggleCart();
+        }
+
+        // ──────────────── TOAST ────────────────
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentNode) toast.remove();
+            }, 2700);
+        }
+
+        // ──────────────── RENDER PRODUCTS ────────────────
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-img-wrap">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
+                        ${product.badge ? `<span class="product-badge ${product.badgeClass}">${product.badge}</span>` : ''}
+                        <button class="product-quick-add" onclick="addToCart(${product.id})" aria-label="Add ${product.name} to cart" title="Quick Add">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p class="product-desc">${product.desc}</p>
+                        <div class="product-price">
+                            $${product.price.toFixed(2)}
+                            ${product.oldPrice ? `<span class="old-price">$${product.oldPrice.toFixed(2)}</span>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ──────────────── RENDER TESTIMONIALS ────────────────
+        function renderTestimonials() {
+            const track = document.getElementById('testimonialsTrack');
+            track.innerHTML = testimonialsData.map(t => `
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        ${Array.from({length: t.stars}, () => '<i class="fa-solid fa-star"></i>').join('')}
+                        ${t.stars < 5 ? '<i class="fa-regular fa-star"></i>'.repeat(5 - t.stars) : ''}
+                    </div>
+                    <p>"${t.text}"</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">${t.initials}</div>
+                        <div>
+                            <strong>${t.name}</strong>
+                            <span>${t.role}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ──────────────── MOBILE MENU ────────────────
+        function toggleMobileMenu() {
+            const links = document.getElementById('navLinks');
+            links.classList.toggle('open');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('navLinks').classList.remove('open');
+        }
+
+        // ──────────────── NAV SCROLL EFFECT ────────────────
+        function handleNavScroll() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 60) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        }
+
+        // ──────────────── STAT COUNTER ANIMATION ────────────────
+        function animateStats() {
+            const statNums = document.querySelectorAll('.stat-num');
+            statNums.forEach(el => {
+                const target = parseInt(el.getAttribute('data-count'));
+                const duration = 2000;
+                const startTime = performance.now();
+
+                function update(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const easeOut = 1 - Math.pow(1 - progress, 4);
+                    const current = Math.floor(easeOut * target);
+                    el.textContent = current.toLocaleString() + (target >= 1000 ? '+' : '');
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    } else {
+                        el.textContent = target.toLocaleString() + (target >= 1000 ? '+' : '');
+                    }
+                }
+                requestAnimationFrame(update);
+            });
+        }
+
+        // ──────────────── INTERSECTION OBSERVER ────────────────
+        let statsAnimated = false;
+        const aboutSection = document.getElementById('about');
+
+        function setupObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !statsAnimated) {
+                        statsAnimated = true;
+                        animateStats();
+                    }
+                });
+            }, { threshold: 0.4 });
+
+            if (aboutSection) observer.observe(aboutSection);
+        }
+
+        // ──────────────── NEWSLETTER ────────────────
+        function handleNewsletter(e) {
+            e.preventDefault();
+            const input = e.target.querySelector('input');
+            if (input.value.trim()) {
+                showToast('<i class="fa-solid fa-envelope-circle-check"></i> Welcome to the Sunrise Squad! Check your inbox for 15% off.');
+                input.value = '';
+            }
+        }
+
+        // ──────────────── INIT ────────────────
+        function init() {
+            loadCart();
+            renderProducts();
+            renderTestimonials();
+            updateCartUI();
+            setupObserver();
+            window.addEventListener('scroll', handleNavScroll);
+            handleNavScroll();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+
+        // Close mobile menu on outside click
+        document.addEventListener('click', function(e) {
+            const links = document.getElementById('navLinks');
+            const hamburger = document.getElementById('hamburger');
+            if (links.classList.contains('open') &&
+                !links.contains(e.target) &&
+                !hamburger.contains(e.target)) {
+                closeMobileMenu();
+            }
+        });
+
+        // Keyboard shortcut to close cart
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const sidebar = document.getElementById('cartSidebar');
+                if (sidebar.classList.contains('open')) {
+                    toggleCart();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
